@@ -98,11 +98,14 @@ class HelloRequest implements HelloRequestInterface
      *
      * @param string $name The name of the cookie to retrieve.
      * @return string|null The value of the cookie if it exists, or null if it does not.
+     *                     A cookie sent in array form (name[]=value) is treated as not set.
      */
     #[\Override]
     public function getCookie(string $name): ?string
     {
-        return $_COOKIE[$name] ?? null;
+        $value = $_COOKIE[$name] ?? null;
+
+        return is_string($value) ? $value : null;
     }
 
     /**
