@@ -74,4 +74,13 @@ class HelloRequestTest extends TestCase
 
         $this->assertNull($this->request->getCookie('test_cookie'));
     }
+
+    public function testGetCookieReturnsNullIfCookieIsAnArray(): void
+    {
+        $_COOKIE['test_cookie'] = ['cookie_value'];
+
+        $this->assertNull($this->request->getCookie('test_cookie'));
+
+        unset($_COOKIE['test_cookie']);
+    }
 }
